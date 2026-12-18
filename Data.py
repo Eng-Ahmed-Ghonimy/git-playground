@@ -28,3 +28,18 @@ def baseline(max_depth=None, source="csv", seed=SEED):
     clf = DecisionTreeClassifier(max_depth=max_depth, random_state=seed)
     clf.fit(X_train, y_train)
     return clf.score(X_test, y_test)
+
+def baseline_table(depths=(3, 5, 7, None), source="csv", seed=SEED):
+    rows = []
+    for d in depths:
+        accuracy = baseline(d, source, seed)
+
+        if d is None:
+            depth = "None"
+        else:
+            depth = d
+
+        rows.append({"max_depth": depth, "test_accuracy": accuracy})
+
+    return pd.DataFrame(rows)
+
