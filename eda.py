@@ -35,3 +35,6 @@ def main_eda(path=CSV_PATH, target=TARGET):
 
     plt.tight_layout() # prvent overlapping
     plt.show()
+
+if __name__ == "__main__":
+    main_eda()
