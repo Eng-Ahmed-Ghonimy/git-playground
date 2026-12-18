@@ -13,3 +13,12 @@ def _load_csv(path=CSV_PATH, target=TARGET):
     y = df[target].to_numpy()
     X = pd.get_dummies(df.drop(columns=[target]), dtype=int)
     return X.to_numpy(dtype=float), y, list(X.columns)
+
+def load_data(source="csv", path=CSV_PATH, target=TARGET, test_size=TEST_SIZE, seed=SEED):
+    if source == "csv":
+        X, y, names = _load_csv(path, target)
+    else:
+        raise ValueError("source must be 'csv'")
+
+    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=test_size, stratify=y, random_state=seed)
+    return X_train, X_test, y_train, y_test, names
