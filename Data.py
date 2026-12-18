@@ -43,3 +43,7 @@ def baseline_table(depths=(3, 5, 7, None), source="csv", seed=SEED):
 
     return pd.DataFrame(rows)
 
+if __name__ == "__main__":
+    X_train, X_test, y_train, y_test, names = load_data()
+    print("Baseline table")
+    print(baseline_table().to_string(index=False))
