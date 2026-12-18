@@ -22,3 +22,9 @@ def load_data(source="csv", path=CSV_PATH, target=TARGET, test_size=TEST_SIZE, s
 
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=test_size, stratify=y, random_state=seed)
     return X_train, X_test, y_train, y_test, names
+
+def baseline(max_depth=None, source="csv", seed=SEED):
+    X_train, X_test, y_train, y_test, _ = load_data(source=source, seed=seed)
+    clf = DecisionTreeClassifier(max_depth=max_depth, random_state=seed)
+    clf.fit(X_train, y_train)
+    return clf.score(X_test, y_test)
